@@ -24,11 +24,11 @@ const minRestArray = [minRest1, minRest2, minRest3];
 
 let minutes = [0, 0, 0]; // minutes
 let timer;
-let startTime = 0; // milli seconds 開始した時間
-let limitTime = 0; // minutes 発表時間（制限時間）
-let passTime = 0; // seconds 経過時間
-let passBackup = 0; // seconds 経過時間用のバックアップ
-let wrapBackup = 0; // seconds ラップ用のバックアップ
+let startTime = 0; // milliseconds when the timer was started
+let limitTime = 0; // minutes, presentation time limit
+let passTime = 0; // seconds elapsed
+let passBackup = 0; // backup for elapsed seconds while paused
+let wrapBackup = 0; // backup for lap timing
 let wrapList = [];
 let wrapListDom = document.getElementById("wrapList");
 
@@ -117,8 +117,8 @@ const callSilentBell = () => {
   bell.play();
 };
 
-// seconds タイマー開始からの経過時間の取得
-// バックアップは一時停止したときの対応用
+// Seconds elapsed since the timer started.
+// The backup value keeps paused time from being counted.
 const getPassTime = () => {
   const currentTime = new Date().getTime(); // milli seconds
   return passBackup + Math.floor((currentTime - startTime) / 1000);
@@ -139,7 +139,7 @@ const countDown = () => {
   }
 
   passTime = _passTime;
-  const restTime = limitTime * 60 - passTime; // seconds 残り時間
+  const restTime = limitTime * 60 - passTime; // seconds remaining
   timerPar.style.color = restTime < 0 ? "#E64A19" : "white";
   minutesLbl.innerText = minusPadding(restTime < 0, Math.abs(parseInt(restTime / 60, 10)));
   secondsLbl.innerText = zeroPadding(Math.abs(restTime) % 60);
@@ -148,7 +148,7 @@ const countDown = () => {
 };
 
 const startTimer = () => {
-  statusLbl.innerText = "残り";
+  statusLbl.innerText = "Remaining";
   startBtn.disabled = true;
   stopBtn.disabled = false;
   resetBtn.disabled = true;
@@ -166,7 +166,7 @@ const startTimer = () => {
 const stopTimer = () => {
   clearInterval(timer);
   passBackup = passTime;
-  statusLbl.innerText = "停止中";
+  statusLbl.innerText = "Paused";
   stopBtn.disabled = true;
   startBtn.disabled = false;
   resetBtn.disabled = false;
@@ -180,10 +180,10 @@ const stopTimer = () => {
 
 const resetTimer = () => {
   setupTimer();
-  statusLbl.innerText = "残り";
+  statusLbl.innerText = "Remaining";
   resetBtn.disabled = true;
 
-  // ラップタイムの初期化，およびラップタイムリストの配列，DOMリストを削除
+  // Reset lap time state and remove lap list items from the DOM.
   wrapTime = 0;
   wrapList = [];
   while (wrapListDom.firstChild) {
@@ -200,14 +200,14 @@ const callBell = () => {
 const addWrap = () => {
   if (startBtn.disabled == false) return;
 
-  const wrapTime = passTime - wrapBackup; // ラップ
+  const wrapTime = passTime - wrapBackup; // lap
   const wrap_minute = zeroPadding(Math.abs(parseInt(wrapTime / 60, 10)));
   const wrap_second = zeroPadding(Math.abs(wrapTime) % 60);
   const _minute = elapsedMinutesLbl.innerText;
   const _second = elapsedSecondsLbl.innerText;
   wrapBackup = passTime;
 
-  const wrap = `${wrap_minute}:${wrap_second}（${_minute}:${_second}）`;
+  const wrap = `${wrap_minute}:${wrap_second} (${_minute}:${_second})`;
   const li = document.createElement("li");
   const attr = document.createAttribute("class");
   attr.value = "wrap_item";
@@ -218,7 +218,7 @@ const addWrap = () => {
   wrapList.push(wrap);
 };
 
-// 経過のフィールドが更新されたとき発火
+// Runs when an elapsed-time bell field changes.
 const updatePass = () => {
   for (let i = 0; i < 3; i++) {
     let value = minPassArray[i].value;
@@ -239,7 +239,7 @@ const updatePass = () => {
   setQueries();
 };
 
-// 残りのフィールドが更新されたとき発火
+// Runs when a remaining-time bell field changes.
 const updateRest = () => {
   for (let i = 0; i < 3; i++) {
     let value = minRestArray[i].value;
@@ -260,7 +260,7 @@ const updateRest = () => {
   setQueries();
 };
 
-// 発表時間のフィールドが更新されたとき発火
+// Runs when the talk-length field changes.
 const updateLimit = () => {
   let value = limitField.value;
   if (value) {

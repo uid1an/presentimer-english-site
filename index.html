@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="keywords" content="プレゼン,学会発表,タイマー,ベル,予鈴" />
+    <meta name="keywords" content="presentation,conference,timer,bell,academic talk" />
     <meta name="author" content="kyome22, tkkrr" />
-    <meta name="description" content="研究発表用のシンプルなタイマー" />
+    <meta name="description" content="A simple timer for academic talks and presentations." />
     <meta property="og:url" content="https://presentimer.github.io/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="プレゼンタイマー" />
-    <meta property="og:site_name" content="プレゼンタイマー" />
-    <meta property="og:description" content="研究発表用のシンプルなタイマー" />
+    <meta property="og:title" content="Presentation Timer" />
+    <meta property="og:site_name" content="Presentation Timer" />
+    <meta property="og:description" content="A simple timer for academic talks and presentations." />
     <meta property="og:image" content="https://presentimer.github.io/images/og-thumbnail.png" />
-    <title>プレゼンタイマー</title>
+    <title>Presentation Timer</title>
     <link href="./style.css" rel="stylesheet" type="text/css" />
     <script type="text/javascript" src="analytics.js"></script>
     <script type="text/javascript" src="./script.js" defer></script>
@@ -19,59 +19,59 @@
   <body>
     <section id="main">
       <div class="inner">
-        <p id="status">残り</p>
-        <p id="timer"><span id="minutes">00</span>分 <span id="seconds">00</span>秒</p>
+        <p id="status">Remaining</p>
+        <p id="timer"><span id="minutes">00</span> min <span id="seconds">00</span> sec</p>
         <p id="elapsed_timer">
-          経過時間
-          <span id="elapsed_minutes">00</span>分 <span id="elapsed_seconds">00</span>秒
+          Elapsed
+          <span id="elapsed_minutes">00</span> min <span id="elapsed_seconds">00</span> sec
         </p>
       </div>
     </section>
     <section id="controller">
-      <button id="start">開始</button>
+      <button id="start">Start</button>
       &emsp;
-      <button id="stop">停止</button>
+      <button id="stop">Pause</button>
       &emsp;
-      <button id="reset">リセット</button>
+      <button id="reset">Reset</button>
       &emsp;
-      <button id="bell">手動用鈴</button>
+      <button id="bell">Ring Bell</button>
       <table>
         <tr>
-          <td>発表時間</td>
+          <td>Talk length</td>
           <td class="limit">
-            <input type="tel" maxlength="3" placeholder="0" id="limitField" />分
+            <input type="tel" maxlength="3" placeholder="0" id="limitField" /> min
           </td>
         </tr>
         <tr>
-          <td>ベル１回</td>
+          <td>Bell 1</td>
           <td>
-            <input type="tel" maxlength="3" placeholder="0" id="minutesPass1" name="1" />分経過
+            <input type="tel" maxlength="3" placeholder="0" id="minutesPass1" name="1" /> min elapsed
           </td>
           <td>or</td>
-          <td>残り<input type="tel" maxlength="3" placeholder="0" id="minutesRest1" />分</td>
+          <td><input type="tel" maxlength="3" placeholder="0" id="minutesRest1" /> min left</td>
         </tr>
         <tr>
-          <td>ベル２回</td>
+          <td>Bell 2</td>
           <td>
-            <input type="tel" maxlength="3" placeholder="0" id="minutesPass2" name="2" />分経過
+            <input type="tel" maxlength="3" placeholder="0" id="minutesPass2" name="2" /> min elapsed
           </td>
           <td>or</td>
-          <td>残り<input type="tel" maxlength="3" placeholder="0" id="minutesRest2" />分</td>
+          <td><input type="tel" maxlength="3" placeholder="0" id="minutesRest2" /> min left</td>
         </tr>
         <tr>
-          <td>ベル３回</td>
+          <td>Bell 3</td>
           <td>
-            <input type="tel" maxlength="3" placeholder="0" id="minutesPass3" name="3" />分経過
+            <input type="tel" maxlength="3" placeholder="0" id="minutesPass3" name="3" /> min elapsed
           </td>
           <td>or</td>
-          <td>残り<input type="tel" maxlength="3" placeholder="0" id="minutesRest3" />分</td>
+          <td><input type="tel" maxlength="3" placeholder="0" id="minutesRest3" /> min left</td>
         </tr>
       </table>
     </section>
     <section id="wrapWrapper">
-      <h1>ラップタイム</h1>
+      <h1>Lap Times</h1>
       <ol id="wrapList"></ol>
-      <button id="wrap">ラップ</button>
+      <button id="wrap">Lap</button>
     </section>
     <section id="githubLinkWrapper">
       <a href="https://github.com/presentimer/presentimer.github.io" target="_blank">
